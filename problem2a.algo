@@ -1,0 +1,27 @@
+// PROCEDURE — passes result via output parameter (ref)
+procedure dot_product(v1[], v2[], n, out ps)
+  ps ← 0
+  for i ← 0 to n-1 do
+    ps ← ps + v1[i] × v2[i]
+  end for
+end procedure
+
+// FUNCTION — returns value directly (modified version)
+function dot_product(v1[], v2[], n) → real
+  ps ← 0
+  for i ← 0 to n-1 do
+    ps ← ps + v1[i] × v2[i]
+  end for
+  return ps
+end function
+
+// Main — check n pairs of vectors for orthogonality
+for k ← 1 to n do
+  read v1, v2
+  ps ← dot_product(v1, v2, dim)   // call function
+  if ps = 0 then
+    print "Orthogonal"
+  else
+    print "Not orthogonal, ps =", ps
+  end if
+end for
